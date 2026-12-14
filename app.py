@@ -4,6 +4,7 @@ from flask import Flask, render_template, request
 from markupsafe import escape
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "letter-dev-secret")
 app.config["DESK_CODE"] = os.environ.get("DESK_CODE", "LETTER-8830")
 
